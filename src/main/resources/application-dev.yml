@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1  # 👈 Tu base de datos Oracle
+    username: RESTAURANTE_SDP                      # 👈 Usuario que creaste
+    password: "123456"                             # 👈 Contraseña
+    driver-class-name: oracle.jdbc.OracleDriver
+
+  jpa:
+    show-sql: true        # 👈 Muestra las queries SQL en consola (útil para debug)
+    properties:
+      hibernate:
+        format_sql: true  # 👈 Formatea las queries para que sean legibles
+
+server:
+  port: 8080              # 👈 Puerto donde correrá tu API
+
+logging:
+  level:
+    com.saborespacifico: DEBUG              # 👈 Logs de tu código
+    org.hibernate.SQL: DEBUG                # 👈 Ver las queries SQL
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # 👈 Ver los parámetros
